@@ -1,10 +1,11 @@
-import { StrictMode } from 'react'
+import { StrictMode, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
-import { createBrowserRouter, Outlet, RouterProvider, ScrollRestoration } from 'react-router-dom'
+import { createBrowserRouter, Outlet, RouterProvider, ScrollRestoration, useLocation } from 'react-router-dom'
 import '@fontsource-variable/instrument-sans'
 import './styles.css'
 import { useSmoothScroll } from './lib/motion'
 import { StoreProvider } from './store'
+import { seoFor } from './data/seo'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { CartTray, MobileMenu, SearchPanel, WishlistTray } from './components/Trays'
@@ -16,8 +17,19 @@ import { Account } from './pages/Account'
 import { Invoice } from './pages/Invoice'
 import { Checkout, Help, Ingredients, NotFound, Routines } from './pages/More'
 
+/** Keeps the description and page address right while people move between pages. Titles are set by each page. */
+function usePageTags() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    document.querySelector('meta[name=description]')?.setAttribute('content', seoFor(pathname).description)
+    const link = document.querySelector<HTMLLinkElement>('link[rel=canonical]')
+    if (link) link.href = new URL(pathname, link.href).href
+  }, [pathname])
+}
+
 function Layout() {
   useSmoothScroll()
+  usePageTags()
   return (
     <StoreProvider>
       <a className="skip" href="#main">Skip to content</a>

@@ -1,5 +1,7 @@
 # Dermelle
 
+Live site: https://dermelle-pi.vercel.app
+
 A concept skincare store. React, TypeScript and Vite.
 
     npm install
@@ -10,6 +12,7 @@ A concept skincare store. React, TypeScript and Vite.
 - Reviews and FAQs: `src/data/content.ts`
 - Colours, spacing and motion: the variables at the top of `src/styles.css`
 - The seasonal sale (on or off, percent, last day): `src/data/sale.ts`. Add `?sale=off` or `?sale=on` to any address to preview it.
+- Page titles, descriptions and share pictures: `src/data/seo.ts` and `public/share`
 - Free delivery limit and routine saving: the constants at the top of `src/store.tsx`
 
 `vercel.json` and `public/_redirects` send every address to the app, so links
