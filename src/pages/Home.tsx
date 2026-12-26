@@ -16,7 +16,7 @@ function Concerns() {
   return (
     <section className="section wrap concerns" aria-labelledby="concern-title">
       <div className="sec-head">
-        <h2 id="concern-title">What does your <br />skin need today?</h2>
+        <h2 id="concern-title">What does your skin need today?</h2>
         <div className="circles" role="group" aria-label="Skin concern">
           {concerns.map(x => <button key={x.id} type="button" aria-pressed={x.id === id} onClick={() => setId(x.id)}><img src={x.img} width={88} height={88} alt="" /><span>{x.name}</span></button>)}
         </div>
@@ -30,7 +30,7 @@ function Concerns() {
 
 const Colours = () => (
   <section className="band-soft"><div className="section wrap">
-    <div className="sec-head"><h2>Four colours. <br />One simple routine.</h2><p>Every pack has a colour band that<br className="only-d" /> tells you when to use it.</p></div>
+    <div className="sec-head"><h2>Four colours. <br className="only-m" />One simple routine.</h2><p>Every pack has a colour band that tells you when to use it.</p></div>
     <ul className="steps">{stepIds.map(s => (
       <li key={s} className={`step t-${s}`}><img src={steps[s].life} width={562} height={826} alt="" loading="lazy" /><i className={`b-${s}`} />
         <div><h3>{steps[s].n}. {steps[s].name}</h3><p>{steps[s].does}</p><small>{steps[s].when}</small><Link to={`/shop?step=${s}`} className="link card-link">Shop 2 {steps[s].plural.toLowerCase()}</Link></div></li>
@@ -59,7 +59,7 @@ function Best() {
 
 const Inside = () => (
   <section className="band-ink"><div className="section wrap">
-    <div className="sec-head"><h2>What’s inside, <br />and how much</h2><p>Four ingredients do most of the work. Here is what each one does, and where to find it.</p></div>
+    <div className="sec-head"><h2>What’s inside, and how much</h2><p>Four ingredients do most of the work. Here is what each one does, and where to find it.</p></div>
     <ul className="inside">{ingredients.slice(0, 4).map(i => (
       <li key={i.name}><img src={i.img} width={155} height={104} alt="" loading="lazy" /><strong>{i.pct}</strong><div><h3>{i.name}</h3><small>{i.aka}</small></div><p>{i.does}</p><div className="found"><small>Found in</small><Link to={`/product/${i.product}`} className="link">{get(i.product).name}</Link></div></li>
     ))}</ul>
@@ -69,5 +69,5 @@ const Inside = () => (
 
 export function Home() {
   useTitle('Dermelle | Skincare that works for your skin')
-  return <><Hero /><div className="lift"><Concerns /><Colours /><Best /><Story /><Science /><Inside /><Reviews title={<>Reviews from <br />skin like yours</>} score={4.8} total="1,640" /></div></>
+  return <><Hero /><div className="lift"><Concerns /><Colours /><Best /><Story /><Science /><Inside /><Reviews title="Reviews from skin like yours" score={4.8} total="1,640" /></div></>
 }

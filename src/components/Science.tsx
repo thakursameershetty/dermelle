@@ -44,7 +44,7 @@ export function Science() {
   ]
   return (
     <section className="band-soft" aria-labelledby="science-title"><div className="section wrap">
-      <div className="sec-head"><h2 id="science-title">The science, <br />in plain words</h2><p>Skin is built like a brick wall. Cells are the bricks, and fats such as ceramides are the mortar.</p></div>
+      <div className="sec-head"><h2 id="science-title">The science, in plain words</h2><p>Skin is built like a brick wall. Cells are the bricks, and fats such as ceramides are the mortar.</p></div>
       <div className="science">
         <Wall view={view} />
         <div className="science-side">

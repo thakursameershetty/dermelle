@@ -118,17 +118,17 @@ function Page({ p }: { p: P }) {
       </div>
       <section id="how-to-use" className="how-band"><div className="section wrap">
         <div className="sec-head"><h2>How to use it</h2><p>{steps[p.step].when}. Patch test first if your skin reacts easily.</p></div>
-        <ol className="how">{p.use.map(([h, t, scene], i) => <li key={h}><StepArt scene={scene} /><div><h3>{i + 1}. {h}</h3><p>{t}</p></div></li>)}</ol>
+        <ol className="how">{p.use.map(([h, t, scene], i) => <li key={h}><div className="how-pic"><StepArt scene={scene} /><b aria-hidden>{i + 1}</b></div><div><h3>{h}</h3><p>{t}</p></div></li>)}</ol>
       </div></section>
       <section className="band-ink"><div className="section wrap label">
-        <div><h2>The full label, <br />in plain words</h2><ul className="actives">{p.actives.map(a => <li key={a.name}><strong className={cx(a.pct.length > 5 && 'small')}>{a.pct}</strong><div><h3>{a.name}</h3><p>{a.does}</p></div></li>)}</ul></div>
+        <div><h2>The full label, in plain words</h2><ul className="actives">{p.actives.map(a => <li key={a.name}><strong className={cx(a.pct.length > 5 && 'small')}>{a.pct}</strong><div><h3>{a.name}</h3><p>{a.does}</p></div></li>)}</ul></div>
         <div className="only-d">{table}</div>
         <details className="formula-more only-m"><summary>See all {formula.length} ingredients<Plus size={18} className="plus" aria-hidden /><Minus size={18} className="minus" aria-hidden /></summary>{table}</details>
       </div></section>
       <Compare p={p} size={size} />
       <section className="section wrap no-top"><div className="sec-head"><h2>Complete the routine</h2><p>One product from each of the other steps.</p></div>
         <div className="cards scroller">{routine.map(i => <ProductCard key={i} id={i} />)}<RoutineTile start={p.concerns[0]} include={p.id} className="only-d" /></div><RoutineTile start={p.concerns[0]} include={p.id} className="only-m" /></section>
-      <div id="reviews"><Reviews title={<>What {steps[p.step].plural.toLowerCase().slice(0, -1)} <br />users say</>} score={p.rating} total={String(p.reviews)} product={p.id} /></div>
+      <div id="reviews"><Reviews title={<>What {steps[p.step].plural.toLowerCase().slice(0, -1)} users say</>} score={p.rating} total={String(p.reviews)} product={p.id} /></div>
       <section className="section wrap no-top faq"><div><h2>Good to know</h2><p>Straight answers to what people ask before they buy.</p><Link to="/help" className="link">Delivery and returns</Link></div>
         <div>{faqs.map((f, i) => <details key={f.q} name="faq" open={i === 0}><summary>{f.q}<Plus size={18} className="plus" aria-hidden /><Minus size={18} className="minus" aria-hidden /></summary><p>{f.a}</p></details>)}</div></section>
       <div className={cx('sticky', stuck && 'on')} inert={!stuck}><div className="wrap"><img src={thumb(p.id)} width={44} height={50} alt="" className="only-d" /><p className="only-d"><b>{p.name}</b><small>{p.sizes[size].label}, {inr(price)}</small></p><Qty value={qty} onChange={setQty} label={p.name} /><AddButton className="btn-solid" items={[{ id: p.id, size, qty }]}>Add to cart, <Roll value={price * qty} format={inr} /></AddButton></div></div>

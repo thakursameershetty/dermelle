@@ -89,7 +89,7 @@ export function Collection({ onSale = false }: { onSale?: boolean }) {
   return (
     <div className="page wrap">
       <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link> / {onSale && sale ? sale.name : step ? <><Link to="/shop">Shop all</Link> / {steps[step].plural}</> : 'Shop all'}</nav>
-      {onSale && sale ? <SaleBanner {...sale} /> : <div className="page-head"><h1>{title}</h1><p>Eight products in four colour-coded steps. <br />Choose a step, or just the one product you need.</p></div>}
+      {onSale && sale ? <SaleBanner {...sale} /> : <div className="page-head"><h1>{title}</h1><p>Eight products in four colour-coded steps. Choose a step, or just the one product you need.</p></div>}
       <div className="tabs" role="group" aria-label="Category" ref={tabs}>
         <button type="button" aria-pressed={!step} onClick={() => patch({ step: null })}><b>All products</b><small>8 products</small></button>
         {stepIds.map(s => <button key={s} type="button" className={`t-${s}`} aria-pressed={step === s} onClick={() => patch({ step: s })}><i className={`b-${s}`} /><b>{steps[s].plural}</b><small>Step {steps[s].n}, 2 products</small></button>)}
