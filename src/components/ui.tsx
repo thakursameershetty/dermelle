@@ -40,7 +40,7 @@ export const Stars = ({ value, size = 15 }: { value: number; size?: number }) =>
 export function Rating({ value, count, stars = false }: { value: number; count: number; stars?: boolean }) {
   return (
     <span className="rating" role="img" aria-label={`Rated ${value} out of 5${count ? ` from ${count} reviews` : ''}`}>
-      {stars ? <Stars value={value} size={16} /> : <><span className="rating-stars" aria-hidden><Star size={13} fill="currentColor" strokeWidth={0} /></span><span aria-hidden>{value.toFixed(1)} ({count})</span></>}
+      {stars ? <Stars value={value} size={16} /> : <><span className="rating-stars" aria-hidden><Star size={13} fill="currentColor" strokeWidth={0} /></span><span aria-hidden>{value.toFixed(1)}<span className="rated-by"> ({count})</span></span></>}
     </span>
   )
 }

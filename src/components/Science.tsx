@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Minus, Plus } from 'lucide-react'
 import { get, ids } from '../data/products'
 import { cx } from './ui'
 
@@ -30,9 +31,17 @@ const Wall = ({ view }: { view: View }) => (
   </svg>
 )
 
+const Signs = () => <><Plus size={18} className="plus" aria-hidden /><Minus size={18} className="minus" aria-hidden /></>
+const papers = <><a className="link" href="https://pubmed.ncbi.nlm.nih.gov/18489300/" target="_blank" rel="noreferrer">Lambers and others, 2006, on skin pH</a> and <a className="link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7592940/" target="_blank" rel="noreferrer">Schmitt and Neubert, 2020, on the fats in the skin barrier</a></>
+
 export function Science() {
   const [view, setView] = useState<View>('dry')
   const serum = get(ids.serum), cream = get(ids.cream), cleanser = get(ids.cleanser)
+  const methods = [
+    { big: '3 + 1', title: 'We copy what skin already has', text: 'Healthy skin holds both ceramides and cholesterol, so our cream has three ceramides plus cholesterol.', p: cream },
+    { big: 'pH 5.5', title: 'We stay near your skin’s own pH', text: 'Healthy skin is slightly acidic, often around pH 5. Many soaps are not, which is why they leave skin tight.', p: cleanser },
+    { big: '5%', title: 'We use enough, and print it', text: 'Panthenol is second only to water in our serum. You can check that against any other bottle.', p: serum },
+  ]
   return (
     <section className="band-soft" aria-labelledby="science-title"><div className="section wrap">
       <div className="sec-head"><h2 id="science-title">The science, <br />in plain words</h2><p>Skin is built like a brick wall. Cells are the bricks, and fats such as ceramides are the mortar.</p></div>
@@ -47,12 +56,16 @@ export function Science() {
           <ul className="keys"><li><i className="k-cell" />Skin cells</li><li><i className="k-fat" />Fats between them</li><li><i className="k-water" />Water</li></ul>
         </div>
       </div>
-      <ul className="methods">
-        <li><strong>3 + 1</strong><h3>We copy what skin already has</h3><p>Healthy skin holds both ceramides and cholesterol, so our cream has three ceramides plus cholesterol.</p><Link className="link" to={`/product/${cream.id}`}>{cream.name}</Link></li>
-        <li><strong>pH 5.5</strong><h3>We stay near your skin’s own pH</h3><p>Healthy skin is slightly acidic, often around pH 5. Many soaps are not, which is why they leave skin tight.</p><Link className="link" to={`/product/${cleanser.id}`}>{cleanser.name}</Link></li>
-        <li><strong>5%</strong><h3>We use enough, and print it</h3><p>Panthenol is second only to water in our serum. You can check that against any other bottle.</p><Link className="link" to={`/product/${serum.id}`}>{serum.name}</Link></li>
-      </ul>
-      <p className="sources">The research behind this: <a className="link" href="https://pubmed.ncbi.nlm.nih.gov/18489300/" target="_blank" rel="noreferrer">Lambers and others, 2006, on skin pH</a> and <a className="link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7592940/" target="_blank" rel="noreferrer">Schmitt and Neubert, 2020, on the fats in the skin barrier</a>.</p>
+      <ul className="methods only-d">{methods.map(m => (
+        <li key={m.big}><strong>{m.big}</strong><h3>{m.title}</h3><p>{m.text}</p><Link className="link" to={`/product/${m.p.id}`}>{m.p.name}</Link></li>
+      ))}</ul>
+      <p className="sources only-d">The research behind this: {papers}.</p>
+      <div className="methods-m only-m">
+        {methods.map(m => (
+          <details key={m.big} name="methods"><summary><strong>{m.big}</strong><span>{m.title}</span><Signs /></summary><p>{m.text}<Link className="link" to={`/product/${m.p.id}`}>{m.p.name}</Link></p></details>
+        ))}
+        <details name="methods"><summary><span>The research behind this</span><Signs /></summary><p>{papers}.</p></details>
+      </div>
     </div></section>
   )
 }

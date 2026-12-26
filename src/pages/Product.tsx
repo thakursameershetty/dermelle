@@ -89,6 +89,7 @@ function Page({ p }: { p: P }) {
   const water = +(100 - p.formula.reduce((n, f) => n + f[2], 0)).toFixed(1)
   const formula: [string, string, number][] = [['Water', 'Base', water], ...p.formula]
   formula.sort((x, y) => y[2] - x[2])
+  const table = <table className="formula"><caption>All {formula.length} ingredients</caption><thead className="sr"><tr><th>Ingredient</th><th>What it does</th><th>Amount</th></tr></thead><tbody>{formula.map(([n, d, v]) => <tr key={n}><th scope="row">{n}</th><td>{d}</td><td>{v}%</td></tr>)}</tbody></table>
   const routine = (routines.find(r => r.items.includes(p.id)) ?? routines[0]).items.filter(i => byId(i)!.step !== p.step)
   return (
     <>
@@ -113,13 +114,14 @@ function Page({ p }: { p: P }) {
       </div>
       <section className="band-ink"><div className="section wrap label">
         <div><h2>The full label, <br />in plain words</h2><ul className="actives">{p.actives.map(a => <li key={a.name}><strong className={cx(a.pct.length > 5 && 'small')}>{a.pct}</strong><div><h3>{a.name}</h3><p>{a.does}</p></div></li>)}</ul></div>
-        <table className="formula"><caption>All {formula.length} ingredients</caption><thead className="sr"><tr><th>Ingredient</th><th>What it does</th><th>Amount</th></tr></thead><tbody>{formula.map(([n, d, v]) => <tr key={n}><th scope="row">{n}</th><td>{d}</td><td>{v}%</td></tr>)}</tbody></table>
+        <div className="only-d">{table}</div>
+        <details className="formula-more only-m"><summary>See all {formula.length} ingredients<Plus size={18} className="plus" aria-hidden /><Minus size={18} className="minus" aria-hidden /></summary>{table}</details>
       </div></section>
       <Compare p={p} size={size} />
       <section className="section wrap no-top"><div className="sec-head"><h2>How to use</h2><p>{steps[p.step].when}. Patch test first if your skin reacts easily.</p></div>
         <ol className="how">{p.use.map(([h, t], i) => <li key={h}><strong>{i + 1}</strong><h3>{h}</h3><p>{t}</p></li>)}</ol></section>
       <section className="section wrap no-top"><div className="sec-head"><h2>Complete the routine</h2><p>One product from each of the other steps.</p></div>
-        <div className="cards scroller">{routine.map(i => <ProductCard key={i} id={i} />)}<RoutineTile start={p.concerns[0]} include={p.id} /></div></section>
+        <div className="cards scroller">{routine.map(i => <ProductCard key={i} id={i} />)}<RoutineTile start={p.concerns[0]} include={p.id} className="only-d" /></div><RoutineTile start={p.concerns[0]} include={p.id} className="only-m" /></section>
       <div id="reviews"><Reviews title={<>What {steps[p.step].plural.toLowerCase().slice(0, -1)} <br />users say</>} score={p.rating} total={String(p.reviews)} product={p.id} /></div>
       <section className="section wrap no-top faq"><div><h2>Good to know</h2><p>Straight answers to what people ask before they buy.</p><Link to="/help" className="link">Delivery and returns</Link></div>
         <div>{faqs.map((f, i) => <details key={f.q} name="faq" open={i === 0}><summary>{f.q}<Plus size={18} className="plus" aria-hidden /><Minus size={18} className="minus" aria-hidden /></summary><p>{f.a}</p></details>)}</div></section>

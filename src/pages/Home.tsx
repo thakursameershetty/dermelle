@@ -50,8 +50,9 @@ function Best() {
   )
   return (
     <section className="section wrap">
-      <div className="sec-head"><div><h2>Best sellers</h2><p>What people with dry and sensitive skin come back for.</p></div><Link to="/shop" className="link">View all products</Link></div>
-      <div className="best-grid">{item(first, true)}{rest.map(p => item(p))}</div>
+      <div className="sec-head in-row"><div><h2>Best sellers</h2><p className="only-d">What people with dry and sensitive skin come back for.</p></div><Link to="/shop" className="link">View all<span className="only-d"> products</span></Link></div>
+      <div className="best-grid only-d">{item(first, true)}{rest.map(p => item(p))}</div>
+      <div className="grid only-m">{bestSellers.map(id => <ProductCard key={id} id={id} />)}</div>
     </section>
   )
 }

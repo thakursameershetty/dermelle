@@ -7,6 +7,8 @@ import { calm, gsap } from '../lib/motion'
 gsap.registerPlugin(ScrollTrigger)
 
 const words = 'Dry, sensitive skin is always being sold something new. We made Dermelle for people who have had enough of that. Eight products, four steps, and every ingredient written where you can see it.'.split(' ')
+// Phones show the first two sentences. The last one is covered by the points below it.
+const short = words.indexOf('Eight')
 // Water is not listed in each formula, so it adds one.
 const longest = Math.max(...products.map(p => p.formula.length + 1))
 
@@ -28,12 +30,12 @@ export function Story() {
     <section className="section wrap no-top" aria-labelledby="story-title">
       <div className="belief">
         <h2 id="story-title">Why we made Dermelle</h2>
-        <p ref={line}>{words.map((w, i) => <span key={i}>{w} </span>)}</p>
+        <p ref={line}>{words.map((w, i) => <span key={i} className={i < short ? undefined : 'only-d'}>{w} </span>)}</p>
       </div>
       <div className="story-row">
         <img src="/img/story-m.webp" width={1100} height={1099} alt="Four Dermelle products on pale stone in soft daylight" loading="lazy" />
         <div>
-          <ul>
+          <ul className="points">
             <li><h3>You only need one from each step</h3><p>Cleanse, treat, moisturise, protect. There are only two choices in each, so you’re never comparing twenty bottles.</p></li>
             <li><h3>Short formulas, no fragrance</h3><p>Nothing we make has more than {longest} ingredients. None of them are there for the smell.</p></li>
             <li><h3>If it’s in the bottle, it’s on the label</h3><p>We print every percentage, even the preservative. If there’s only 0.1% of something, we say so.</p></li>
