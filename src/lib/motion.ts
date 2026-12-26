@@ -26,9 +26,10 @@ export function useSmoothScroll() {
   useEffect(() => { lenis?.resize(); lenis?.scrollTo(window.scrollY, { immediate: true, force: true }) }, [key])
 }
 
+/** Lenis already keeps clear of the navbar (scroll-padding-top), so this only tucks the empty top of a section under it. */
 export function glideTo(el: Element | null) {
   if (!el) return
-  if (lenis) lenis.scrollTo(el as HTMLElement, { offset: -110, duration: 0.8, easing: inOut, force: true })
+  if (lenis) lenis.scrollTo(el as HTMLElement, { offset: 40, duration: 0.8, easing: inOut, force: true })
   else el.scrollIntoView()
 }
 export const toTop = () => (lenis ? lenis.scrollTo(0, { duration: 0.6, easing: inOut }) : window.scrollTo(0, 0))

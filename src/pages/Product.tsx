@@ -1,7 +1,7 @@
 import { AddButton } from '../components/AddButton'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { Check, ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react'
+import { ArrowDown, Check, ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react'
 import { sale } from '../data/sale'
 import { SaleTag, Was } from '../components/Price'
 import { byId, concernName, fullPrice, inr, priceOf, products, routines, steps, type Product as P } from '../data/products'
@@ -11,6 +11,7 @@ import { HeartButton, Qty, Rating, StepStrip, cx, useTitle } from '../components
 import { ProductCard, RoutineTile, thumb } from '../components/ProductCard'
 import { Reviews } from '../components/Reviews'
 import { Roll } from '../components/Roll'
+import { StepArt } from '../components/StepArt'
 import { ShareButton } from '../components/Share'
 import { gsap, EASE, calm, glideTo } from '../lib/motion'
 import { NotFound } from './More'
@@ -80,7 +81,9 @@ function Page({ p }: { p: P }) {
   useEffect(() => {
     const el = buy.current
     if (!el) return
-    const o = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < 0))
+    // Phones show the bar from the start, and it steps aside while the button on the page is in view. Wider screens show it once that button has gone.
+    const phone = matchMedia('(max-width: 999px)')
+    const o = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && (phone.matches || e.boundingClientRect.top < 0)), { rootMargin: '0px 0px -70px' })
     o.observe(el)
     return () => o.disconnect()
   }, [])
@@ -105,6 +108,7 @@ function Page({ p }: { p: P }) {
             {sale && <p className="sale-note">{sale.name}, until {sale.until}</p>}
             <p className="desc">{p.description}</p>
             <ul className="benefits">{p.benefits.map(b => <li key={b}><Check size={18} strokeWidth={2} aria-hidden />{b}</li>)}</ul>
+            <a href="#how-to-use" className="how-link" onClick={e => { e.preventDefault(); glideTo(document.getElementById('how-to-use')) }}>See how to use it<ArrowDown size={16} strokeWidth={1.8} aria-hidden /></a>
             <dl className="suits"><div><dt>Skin type</dt><dd>{p.skin.join(' and ').replace(' S', ' s')}</dd></div><div><dt>Helps with</dt><dd>{p.concerns.map((c, i) => (i ? concernName(c).toLowerCase() : concernName(c))).join(', ')}</dd></div></dl>
             <fieldset className="sizes"><legend>Size</legend>{p.sizes.map((s, i) => <label key={s.label}><input type="radio" name="size" checked={size === i} onChange={() => setSize(i)} /><span><b>{s.label}</b><small>{inr(priceOf(p, i))}</small></span></label>)}</fieldset>
             <div className="buy-row" ref={buy}><Qty value={qty} onChange={setQty} label={p.name} /><AddButton className="btn-solid" items={[{ id: p.id, size, qty }]}>Add to cart, <Roll value={price * qty} format={inr} /></AddButton></div>
@@ -112,14 +116,16 @@ function Page({ p }: { p: P }) {
           </div>
         </div>
       </div>
+      <section id="how-to-use" className="how-band"><div className="section wrap">
+        <div className="sec-head"><h2>How to use it</h2><p>{steps[p.step].when}. Patch test first if your skin reacts easily.</p></div>
+        <ol className="how">{p.use.map(([h, t, scene], i) => <li key={h}><StepArt scene={scene} /><div><h3>{i + 1}. {h}</h3><p>{t}</p></div></li>)}</ol>
+      </div></section>
       <section className="band-ink"><div className="section wrap label">
         <div><h2>The full label, <br />in plain words</h2><ul className="actives">{p.actives.map(a => <li key={a.name}><strong className={cx(a.pct.length > 5 && 'small')}>{a.pct}</strong><div><h3>{a.name}</h3><p>{a.does}</p></div></li>)}</ul></div>
         <div className="only-d">{table}</div>
         <details className="formula-more only-m"><summary>See all {formula.length} ingredients<Plus size={18} className="plus" aria-hidden /><Minus size={18} className="minus" aria-hidden /></summary>{table}</details>
       </div></section>
       <Compare p={p} size={size} />
-      <section className="section wrap no-top"><div className="sec-head"><h2>How to use</h2><p>{steps[p.step].when}. Patch test first if your skin reacts easily.</p></div>
-        <ol className="how">{p.use.map(([h, t], i) => <li key={h}><strong>{i + 1}</strong><h3>{h}</h3><p>{t}</p></li>)}</ol></section>
       <section className="section wrap no-top"><div className="sec-head"><h2>Complete the routine</h2><p>One product from each of the other steps.</p></div>
         <div className="cards scroller">{routine.map(i => <ProductCard key={i} id={i} />)}<RoutineTile start={p.concerns[0]} include={p.id} className="only-d" /></div><RoutineTile start={p.concerns[0]} include={p.id} className="only-m" /></section>
       <div id="reviews"><Reviews title={<>What {steps[p.step].plural.toLowerCase().slice(0, -1)} <br />users say</>} score={p.rating} total={String(p.reviews)} product={p.id} /></div>

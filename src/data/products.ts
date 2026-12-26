@@ -1,3 +1,4 @@
+import type { Scene } from '../components/StepArt'
 import { sale } from './sale'
 // Sample catalogue. Names and the claims printed on packs match the pack photos;
 // prices, ratings and full formulas are placeholders written for this concept.
@@ -20,27 +21,27 @@ export interface Product {
   rating: number; reviews: number; concerns: ConcernId[]; skin: SkinType[]
   short: string; line: string; description: string; benefits: string[]
   card: [string, string][]; actives: Active[]; formula: [string, string, number][]
-  use: [string, string][]; gallery: { src: string; alt: string }[]; texture: string
+  use: [string, string, Scene][]; gallery: { src: string; alt: string }[]; texture: string
 }
 
 const range = { src: '/img/story-m.webp', alt: 'The Dermelle range on stone' }
 const photo = (img: string, name: string) => ({ src: `/img/p-${img}.webp`, alt: `${name} pack` })
 const life = (img: string, name: string) => ({ src: `/img/life-${img}.webp`, alt: `Someone holding ${name}` })
 const ing = (img: string, alt: string) => ({ src: `/img/ing-${img}.webp`, alt })
-const washSteps: [string, string][] = [
-  ['Wet your face', 'Use lukewarm water. Hot water dries skin out.'],
-  ['Massage gently', 'Work a small amount over your face for 30 seconds.'],
-  ['Rinse and pat', 'Leave skin slightly damp, then go to your next step.'],
+const washSteps: [string, string, Scene][] = [
+  ['Wet your face', 'Use lukewarm water. Hot water dries skin out.', 'splash'],
+  ['Massage gently', 'Work a small amount over your face for 30 seconds.', 'massage'],
+  ['Rinse and pat', 'Leave skin slightly damp, then go to your next step.', 'towel'],
 ]
-const sunSteps: [string, string][] = [
-  ['Finish with it', 'Use it as the last step of your morning routine.'],
-  ['Use enough', 'Two finger lengths covers your face and neck.'],
-  ['Top it up', 'Reapply every two hours when you are outdoors.'],
+const sunSteps: [string, string, Scene][] = [
+  ['Finish with it', 'Use it as the last step of your morning routine.', 'last'],
+  ['Use enough', 'Two finger lengths covers your face and neck.', 'fingers'],
+  ['Top it up', 'Reapply every two hours when you are outdoors.', 'again'],
 ]
-const creamSteps: [string, string][] = [
-  ['Start damp', 'Apply over your serum while skin is still slightly damp.'],
-  ['Warm it up', 'Rub a small amount between your fingertips.'],
-  ['Press it in', 'Press onto face and neck. In the morning, finish with SPF.'],
+const creamSteps: [string, string, Scene][] = [
+  ['Start damp', 'Apply over your serum while skin is still slightly damp.', 'damp'],
+  ['Warm it up', 'Rub a small amount between your fingertips.', 'warm'],
+  ['Press it in', 'Press onto face and neck. In the morning, finish with SPF.', 'press'],
 ]
 
 export const products: Product[] = [
@@ -66,7 +67,7 @@ export const products: Product[] = [
     card: [['2%', 'Panthenol'], ['0.5%', 'Allantoin']],
     actives: [{ pct: '2%', name: 'Panthenol', does: 'Soothes irritation while skin recovers.' }, { pct: '0.5%', name: 'Allantoin', does: 'Softens rough, reactive skin.' }, { pct: '3%', name: 'Glycerin', does: 'Keeps skin from feeling dry.' }],
     formula: [['Glycerin', 'Holds water in skin', 3], ['Poloxamer 184', 'Lifts off dirt', 2.5], ['Panthenol', 'Soothes', 2], ['Phenoxyethanol', 'Keeps it fresh', 0.8], ['Allantoin', 'Softens', 0.5], ['Carbomer', 'Gives the gel texture', 0.4], ['Sodium hydroxide', 'Balances the pH', 0.1]],
-    use: [['Soak a pad', 'Use a soft cotton pad or clean hands.'], ['Hold, then sweep', 'Press for five seconds before you wipe.'], ['Leave it on', 'No rinse needed. Go straight to your serum.']],
+    use: [['Soak a pad', 'Use a soft cotton pad or clean hands.', 'pad'], ['Hold, then sweep', 'Press for five seconds before you wipe.', 'sweep'], ['Leave it on', 'No rinse needed. Go straight to your serum.', 'leave']],
     gallery: [photo('micellar', 'pH-Balance Micellar Gel'), ing('panthenol', 'Clear gel texture'), range], texture: 'Clear, light gel',
   },
   {
@@ -79,7 +80,7 @@ export const products: Product[] = [
     card: [['5%', 'Panthenol'], ['1%', 'Ectoin']],
     actives: [{ pct: '5%', name: 'Panthenol', does: 'Vitamin B5. Soothes irritation while skin recovers.' }, { pct: '1%', name: 'Ectoin', does: 'Helps shield skin from dry air and pollution.' }, { pct: '0.5%', name: 'Hyaluronic acid', does: 'Draws in water, so skin feels less tight.' }],
     formula: [['Panthenol', 'Soothes', 5], ['Glycerin', 'Holds water in skin', 3], ['Ectoin', 'Protects', 1], ['Phenoxyethanol', 'Keeps the serum fresh', 0.8], ['Sodium hyaluronate', 'Hydrates', 0.5], ['Carbomer', 'Gives the gel texture', 0.4], ['Ethylhexylglycerin', 'Supports the preservative', 0.2], ['Disodium EDTA', 'Keeps the formula stable', 0.1], ['Sodium hydroxide', 'Balances the pH', 0.1]],
-    use: [['Cleanse', 'Wash with a gentle cleanser and pat your face until just damp.'], ['Press in three drops', 'Warm them between your fingertips, then press onto face and neck.'], ['Seal it in', 'Wait a minute, then follow with cream. In the morning, finish with SPF.']],
+    use: [['Cleanse', 'Wash with a gentle cleanser and pat your face until just damp.', 'splash'], ['Press in three drops', 'Warm them between your fingertips, then press onto face and neck.', 'drops'], ['Seal it in', 'Wait a minute, then follow with cream. In the morning, finish with SPF.', 'seal']],
     gallery: [photo('serum', 'Hydro-Calm Barrier Serum'), { src: '/img/hero-tall.webp', alt: 'A woman holding the serum beside her cheek' }, life('serum', 'Hydro-Calm Barrier Serum'), ing('panthenol', 'Clear gel texture'), range], texture: 'Light gel, slightly cushiony',
   },
   {
@@ -92,7 +93,7 @@ export const products: Product[] = [
     card: [['5%', 'Centella'], ['0.2%', 'Madecassoside']],
     actives: [{ pct: '5%', name: 'Centella', does: 'Settles redness and irritation.' }, { pct: '0.2%', name: 'Madecassoside', does: 'The part of centella that calms most.' }, { pct: '2%', name: 'Glycerin', does: 'Keeps skin comfortable, not sticky.' }],
     formula: [['Centella asiatica extract', 'Calms', 5], ['Glycerin', 'Holds water in skin', 2], ['Propanediol', 'Helps it spread', 2], ['Phenoxyethanol', 'Keeps it fresh', 0.8], ['Madecassoside', 'Calms', 0.2], ['Xanthan gum', 'Gives the texture', 0.2], ['Citric acid', 'Balances the pH', 0.1]],
-    use: [['Cleanse', 'Start with clean, slightly damp skin.'], ['Use two or three drops', 'Press over red areas first, then the rest of your face.'], ['Follow with cream', 'Lock it in with a moisturiser.']],
+    use: [['Cleanse', 'Start with clean, slightly damp skin.', 'splash'], ['Use two or three drops', 'Press over red areas first, then the rest of your face.', 'calm'], ['Follow with cream', 'Lock it in with a moisturiser.', 'cream']],
     gallery: [photo('cica', 'Cica Relief Soothing Drops'), ing('centella', 'Fresh centella leaves'), range], texture: 'Thin and watery, sinks in fast',
   },
   {
